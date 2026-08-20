@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StockAI | AI Stock Prediction</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+
+            <div>
+                <h2>Stock<span>AI</span></h2>
+                <p>AI Market Intelligence</p>
+            </div>
+        </div>
+
+        <nav class="navigation">
+
+            <a href="#" class="nav-item active">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-brain"></i>
+                <span>AI Prediction</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-chart-simple"></i>
+                <span>Market Analysis</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>History</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="ai-status">
+                <span class="status-dot"></span>
+
+                <div>
+                    <strong>AI Engine Online</strong>
+                    <small>Prediction system active</small>
+                </div>
+            </div>
+
+            <div class="version">
+                StockAI v1.0
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div>
+                <p class="welcome">Welcome back 👋</p>
+                <h1>AI Stock Prediction Dashboard</h1>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="live-indicator">
+                    <span></span>
+                    Live Data
+                </div>
+
+                <div class="profile">
+                    <div class="profile-avatar">V</div>
+
+                    <div>
+                        <strong>Student Project</strong>
+                        <small>B.Tech AI & ML</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- SEARCH -->
+        <section class="search-section">
+
+            <div class="search-title">
+                <h2>Analyze a Stock</h2>
+                <p>Enter a ticker symbol to generate an AI-based prediction.</p>
+            </div>
+
+            <form id="predictionForm" class="search-box">
+
+                <div class="search-input">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="ticker"
+                        name="ticker"
+                        placeholder="Enter stock ticker e.g. AAPL"
+                        value="AAPL"
+                        autocomplete="off"
+                        required
+                    >
+
+                </div>
+
+                <button type="submit" id="predictBtn">
+
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                    Predict Stock
+
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- LOADING -->
+        <div id="loading" class="loading hidden">
+
+            <div class="spinner"></div>
+
+            <div>
+                <strong>Analyzing market data...</strong>
+                <p>Our AI model is generating the prediction.</p>
+            </div>
+
+        </div>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="dashboard">
+
+            <!-- METRIC CARDS -->
+
+            <div class="metric-card">
+
+                <div class="metric-icon blue">
+                    <i class="fa-solid fa-dollar-sign"></i>
+                </div>
+
+                <div class="metric-info">
+
+                    <span>Current Price</span>
+
+                    <h2 id="currentPrice">$--</h2>
+
+                    <small id="stockTicker">---</small>
+
+                </div>
+
+            </div>
+
+
+            <div class="metric-card prediction-card">
+
+                <div class="metric-icon purple">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+
+                <div class="metric-info">
+
+                    <span>AI Predicted Price</span>
+
+                    <h2 id="predictedPrice">$--</h2>
+
+                    <small>Next trading prediction</small>
+
+                </div>
+
+            </div>
+
+
+            <div class="metric-card">
+
+                <div class="metric-icon green">
+                    <i class="fa-solid fa-arrow-trend-up"></i>
+                </div>
+
+                <div class="metric-info">
+
+                    <span>Expected Change</span>
+
+                    <h2 id="changePercent">--%</h2>
+
+                    <small id="trendText">Waiting for prediction</small>
+
+                </div>
+
+            </div>
+
+
+            <div class="metric-card">
+
+                <div class="metric-icon orange">
+                    <i class="fa-solid fa-bullseye"></i>
+                </div>
+
+                <div class="metric-info">
+
+                    <span>Model Accuracy</span>
+
+                    <h2 id="accuracy">--%</h2>
+
+                    <small>ML model performance</small>
+
+                </div>
+
+            </div>
+
+
+            <!-- CHART -->
+
+            <div class="panel chart-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h2>Price Performance</h2>
+
+                        <p>Historical stock price movement</p>
+
+                    </div>
+
+                    <div class="chart-badge">
+                        <i class="fa-solid fa-chart-line"></i>
+                        AI Analysis
+                    </div>
+
+                </div>
+
+                <div class="chart-container">
+
+                    <canvas id="priceChart"></canvas>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT PANEL -->
+
+            <div class="panel prediction-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h2>Prediction Signal</h2>
+
+                        <p>AI generated market outlook</p>
+
+                    </div>
+
+                </div>
+
+
+                <div id="signalBox" class="signal neutral">
+
+                    <div class="signal-icon">
+                        <i class="fa-solid fa-minus"></i>
+                    </div>
+
+                    <div>
+
+                        <span>Market Signal</span>
+
+                        <h2 id="signalText">Waiting</h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="prediction-details">
+
+                    <div class="detail-row">
+
+                        <span>Current Price</span>
+
+                        <strong id="detailCurrent">$--</strong>
+
+                    </div>
+
+                    <div class="detail-row">
+
+                        <span>Predicted Price</span>
+
+                        <strong id="detailPredicted">$--</strong>
+
+                    </div>
+
+                    <div class="detail-row">
+
+                        <span>Expected Movement</span>
+
+                        <strong id="detailChange">--%</strong>
+
+                    </div>
+
+                    <div class="detail-row">
+
+                        <span>Model Accuracy</span>
+
+                        <strong id="detailAccuracy">--%</strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MODEL PERFORMANCE -->
+
+            <div class="panel model-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h2>Model Performance</h2>
+
+                        <p>Evaluation metrics</p>
+
+                    </div>
+
+                    <div class="model-badge">
+                        Machine Learning
+                    </div>
+
+                </div>
+
+
+                <div class="performance-grid">
+
+                    <div class="performance-item">
+
+                        <span>MAE</span>
+
+                        <strong id="mae">--</strong>
+
+                        <small>Mean Absolute Error</small>
+
+                    </div>
+
+                    <div class="performance-item">
+
+                        <span>RMSE</span>
+
+                        <strong id="rmse">--</strong>
+
+                        <small>Root Mean Square Error</small>
+
+                    </div>
+
+                    <div class="performance-item">
+
+                        <span>Accuracy</span>
+
+                        <strong id="modelAccuracy">--%</strong>
+
+                        <small>Prediction accuracy</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DISCLAIMER -->
+
+            <div class="disclaimer">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+                <p>
+                    <strong>Academic Project:</strong>
+                    This application demonstrates machine learning based
+                    stock-price prediction for educational purposes.
+                    Predictions are estimates and should not be considered
+                    financial advice.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- CHART.JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>
